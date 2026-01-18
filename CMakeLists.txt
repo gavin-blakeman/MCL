@@ -35,12 +35,13 @@ set(HEADERS
   include/common.h
   include/config.h
   include/constants.h
+  include/point2D.hpp
   MCL
   )
-  
-  set(DIRECTORIES  
+
+  set(DIRECTORIES
   ${CMAKE_SOURCE_DIR}/GCL
-  ${CMAKE_SOURCE_DIR}/SCL    
+  ${CMAKE_SOURCE_DIR}/SCL
   ${CMAKE_SOURCE_DIR}/fmt/include
   ${CMAKE_SOURCE_DIR}/xlnt/include
   ${Boost_INCLUDE_DIRS}

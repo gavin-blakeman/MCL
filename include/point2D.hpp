@@ -10,8 +10,8 @@
 // AUTHOR:							Gavin Blakeman.(GGB)
 // LICENSE:             GPLv2
 //
-//                      Copyright 2011-2025 Gavin Blakeman.
-//                      This file is part of the Maths Class Library (MCL)
+//                      Copyright 2011-2026 Gavin Blakeman.
+//                      This file is part of the Math Class Library (MCL)
 //
 //                      MCL is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
 //                      License as published by the Free Software Foundation, either version 2 of the License, or (at your option)
@@ -42,6 +42,10 @@
 #define MCL_POINT2D_H
 
 #ifndef __EMBEDDED__
+
+    // Standard C++ library header files
+#include <ostream>
+
 #include "exceptions.h"
 #include <GCL>
 #endif
@@ -60,6 +64,8 @@ namespace MCL
     inline point2D &operator=(point2D const &) = default;
     inline point2D &operator=(point2D &&) = default;
 
+    inline void X(T nx) noexcept { xVal = nx; }
+    inline void Y(T ny) noexcept { yVal = ny; }
     inline T X() const noexcept { return xVal; }
     inline T &X() noexcept { return xVal; }
     inline T Y() const noexcept { return yVal; }
@@ -77,10 +83,61 @@ namespace MCL
       return TPoint2D(-xVal, -yVal);
     }
 
-    point2D &operator-=(point2D const &);
+    /// @brief      Subtraction operator.
+    /// @param[in]  rhs: The right hand value to add.
+    /// @returns    Object representing the added values.
+    /// @throws     None.
+    /// @version    2011-08-28/GGB - Function created
 
-    point2D<T> operator*=(double const &);
-    point2D<T> operator*(double const &) const;
+    point2D operator-(const point2D &rhs) const
+    {
+      return point2D(*this) -= rhs;
+    }
+
+    /// @brief      -= operator
+    ///
+    /// @version    2011-08-28/GGB - Function created.
+
+    point2D &operator-=(point2D const &rhs)
+    {
+      if (this == &rhs)
+      {
+        // Self assignment. Makes all values equal to zero.
+
+        xVal = yVal = 0;
+      }
+      else
+      {
+        xVal -= rhs.xVal;
+        yVal -= rhs.yVal;
+      };
+
+      return (*this);
+    }
+
+    /// @brief Friend multiplication function.
+    /// @param[in] rhs: The right hand value.
+    /// @version 2014-03-07/GGB - Function created.
+
+    template<typename U>
+    point2D operator*=(U const &rhs)
+    {
+      xVal *= rhs;
+      yVal *= rhs;
+
+      return (*this);
+    }
+
+    /// @brief      Multiplication operator.
+    /// @param[in]  rhs: The value to multiply by.
+    /// @throws     None.
+    /// @version    2014-03-07/GGB - Function created.
+
+    template<typename U>
+    point2D operator*(U const &rhs) const
+    {
+      return point2D(*this) *= rhs;
+    }
 
     /// @brief Division operator
     /// @param[in] divisor: The divisor to apply.
@@ -105,8 +162,6 @@ namespace MCL
 
       return retVal;
     }
-
-    virtual point2D operator-(const point2D &);
 
     /// @brief Typecast operator
     /// @returns The value typecast to the new type.
@@ -133,12 +188,6 @@ namespace MCL
     inline T &y() { return yVal;}
 
     inline point2D &set(T _x, T _y) { xVal = _x; yVal = _y; return *this;}
-
-#ifndef __EMBEDDED__
-    template<typename U>
-    inline friend std::ostream &operator<<(std::ostream &, point2D<U> const &);
-
-#endif
 
     /// @brief Operator() for assigning values.
     /// @param[in] x: x-value
@@ -182,86 +231,33 @@ namespace MCL
     T xVal;
     T yVal;
 
+#ifndef __EMBEDDED__
+
+    /// @brief      Stream insertion function for the class.
+    /// @param[in]  out: The output stream.
+    /// @param[in]  toOut: The point to send to the stream.
+    /// @returns    The output stream.
+    /// @throws     None.
+
+    friend std::ostream &operator<<(std::ostream &os, point2D<T> const &pt)
+    {
+      os << "(" << pt.xVal << ", " << pt.yVal<< ")";
+      return os;
+    }
+
+#endif // __EMBEDDED__
+
+    template<typename U>
+    friend point2D<U> static_point2D_cast(point2D const &val)
+    {
+      point2D<U> rv(static_cast<U>(val.xVal), static_cast<U>(val.yVal));
+
+      return rv;
+    }
+
   };  // class TPoint2D.
 
 
-  /// @brief Subtraction operator.
-  /// @param[in] rhs: The right hand value to add.
-  /// @returns Object representing the added values.
-  /// @throws None.
-  /// @version 2011-08-28/GGB - Function created
-
-  template<typename T>
-  point2D<T> point2D<T>::operator-(const point2D<T> &rhs)
-  {
-    return point2D<T>(*this) -= rhs;
-  }
-
-  // -= operator
-  //
-  // 2011-08-28/GGB - Function created.
-
-  template<typename T>
-  point2D<T> &point2D<T>::operator-=(const point2D<T> &rhs)
-  {
-    if (this == &rhs)
-    {
-      // Self assignment. Makes all values equal to zero.
-
-      xVal = yVal = 0;
-    }
-    else
-    {
-      xVal -= rhs.xVal;
-      yVal -= rhs.yVal;
-    };
-
-    return (*this);
-  }
-
-  /// @brief Stream insertion function for the class.
-  /// @param[in] out: The output stream.
-  /// @param[in] toOut: The point to send to the stream.
-  /// @returns The output stream.
-  /// @throws None.
-
-#ifndef __EMBEDDED__
-
-  template<typename T>
-  std::ostream &operator<<(std::ostream &out, point2D<T> const &toOut)
-  {
-    //out << "x: ";// << toOut.xVal << " y: " << toOut.yVal;
-
-    //out << toOut.xVal;
-
-    return out;
-  }
-
-#endif
-
-  /// @brief Friend multiplication function.
-  /// @param[in] rhs: The right hand value.
-  /// @version 2014-03-07/GGB - Function created.
-
-  template<typename T>
-  point2D<T> point2D<T>::operator*= (double const &rhs)
-  {
-    xVal *= rhs;
-    yVal *= rhs;
-
-    return (*this);
-  }
-
-  /// @brief Friend multiplication function.
-  /// @param[in] rhs: The value to multiply by.
-  /// @throws None.
-  /// @version 2014-03-07/GGB - Function created.
-
-  template<typename T>
-  point2D<T> point2D<T>::operator* (double const &rhs) const
-  {
-    return point2D<T>(*this) *= rhs;
-  }
 
 }  // namespace MCL
 

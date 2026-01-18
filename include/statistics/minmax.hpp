@@ -10,7 +10,7 @@
 // AUTHOR:							Gavin Blakeman.
 // LICENSE:             GPLv2
 //
-//                      Copyright 2012-2022 Gavin Blakeman.
+//                      Copyright 2012-2026 Gavin Blakeman.
 //                      This file is part of the Maths Class Library (MCL)
 //
 //                      MCL is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
@@ -66,7 +66,6 @@ namespace MCL
   /// @param[out] maxValue - The maximum value in the array.
   /// @returns true - Function successfull
   /// @returns false - Function failed.
-  /// @version 2016-01-15/GGB - Function created.
 
   template<typename T>
   bool max(std::valarray<T> const &data, T &maxValue)
@@ -96,7 +95,6 @@ namespace MCL
 
   /// @brief Function to determine the minimum value in an array.
   //
-  /// @version 2016-01-15/GGB - Function created.
 
   template<typename T>
   bool min(std::valarray<T> const &data, T &minValue)
@@ -253,8 +251,7 @@ namespace MCL
 
   /// @brief Thread function to determine the minimum value in an array.
   /// @param[in]
-  // 2013-08-02/GGB - Updated to use valarray const & and T for data.
-  // 2012-11-30/GGB - Function created.
+
 
   template<typename T>
   void minThread(std::valarray<T> const &data, size_t indexStart, size_t indexEnd, T &min)
@@ -274,9 +271,7 @@ namespace MCL
 
   /// @brief Function to determine the minimum value in an array.
   /// @param[in] data: The array to search.
-  /// @version 2018-09-19/GGB - Use and return std::optional instead of boost::optional.
-  /// @version 2013-08-02/GGB - Updated to use valarray const & and T for data.
-  /// @version 2012-11-30/GGB - Function created.
+
 
   template<typename T>
   std::optional<T> min(std::valarray<T> const &data)
@@ -384,10 +379,7 @@ namespace MCL
   /// @param[in] indexEnd: The array index this thread should end on.
   /// @param[out] min: The minimum value found.
   /// @param[out] max: The maximum value found.
-  /// @version 2013-08-02/GGB - 1) Converted to use type T for return values.<br>
-  ///                           2) Changed parameter to const &
-  /// @version 2013-03-11/GGB - Converted to use std::valarray<> as storage type.
-  /// @version 2012-11-30/GGB - Function created.
+
 
   template<typename T>
   void minmaxThreadva(std::valarray<T> const &data, size_t indexStart, size_t indexEnd, T &min, T &max)
@@ -408,8 +400,7 @@ namespace MCL
   /// @param[in] dataCount: The number of elements in the array.
   /// @returns The min and max value of the elements within the array.
   /// @throws None.
-  /// @version 2018-09-19/GGB - Use and return std::optional instead of boost::optional.
-  /// @version 2015-08-30/GGB - Function created.
+
 
   template<typename T>
   std::optional<std::tuple<T, T> > minmax(T *data, size_t dataCount)

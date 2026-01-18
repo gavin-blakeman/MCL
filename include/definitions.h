@@ -1,5 +1,5 @@
-﻿#ifndef DEFINITIONS_H
-#define DEFINITIONS_H
+﻿#ifndef MCL_DEFINITIONS_H
+#define MCL_DEFINITIONS_H
 
 namespace MCL
 {
@@ -16,4 +16,4 @@ namespace MCL
   };
 }
 
-#endif // DEFINITIONS_H
+#endif // MCL_DEFINITIONS_H
